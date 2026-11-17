@@ -350,6 +350,9 @@ class RFC822Message(email.message.EmailMessage):
     """
 
     def __init__(self) -> None:
+        # typeshed reads a bare EmailPolicy subclass as EmailPolicy[Message], which
+        # pyrefly rejects here; EmailPolicy is not subscriptable at runtime.
+        # pyrefly: ignore[missing-argument]
         super().__init__(policy=RFC822Policy())
 
     def as_bytes(
